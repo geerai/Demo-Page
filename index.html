@@ -6,13 +6,13 @@
   <meta name="description" content="A research demo exploring melody-, key-, and chord-conditioned piano accompaniment generation.">
   <title>From MIDI to Piano Accompaniment</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="styles.css?v=20261221-1">
+  <link rel="stylesheet" href="styles.css?v=20261221-2">
   <script src="https://cdn.jsdelivr.net/combine/npm/tone@14.7.58,npm/@magenta/music@1.23.1/es6/core.js,npm/focus-visible@5,npm/html-midi-player@1.5.0"></script>
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <h1>From MIDI to<br>Piano Accompaniment</h1>
+      <h1><span class="title-line">From MIDI</span><br>to<br><span class="title-line">Piano Accompaniment</span></h1>
       <p class="subtitle">Examining how a model learns to accompany a melody—and how it generates a piano arrangement conditioned on melody, key, and chord.</p>
     </div>
   </header>
@@ -21,13 +21,12 @@
     <section class="section demos" id="demos">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">LISTEN</p>
-          <h2>Arrangement demos</h2>
+          <h2>Listen now!</h2>
         </div>
         <p class="section-copy">Choose a piece, then switch between its musical inputs, reference arrangement, and model output.</p>
       </div>
 
-      <div id="sample-tabs" class="sample-tabs" role="tablist" aria-label="Arrangement demos"></div>
+      <div id="sample-tabs" class="sample-tabs" role="tablist" aria-label="Piano accompaniment demos"></div>
 
       <article class="demo-panel">
         <div class="demo-header">
@@ -64,8 +63,7 @@
     <section class="section task" id="task">
       <div class="content-grid">
         <div>
-          <p class="eyebrow">THE TASK</p>
-          <h2>From musical conditions to accompaniment</h2>
+          <h2>The Task</h2>
         </div>
         <div class="task-list" aria-label="Piano accompaniment generation workflow">
           <div class="task-item">
@@ -87,8 +85,7 @@
     <section class="section dataset" id="dataset">
       <div class="content-grid">
         <div>
-          <p class="eyebrow">DATASET USE</p>
-          <h2>Building paired training data</h2>
+          <h2>Dataset Use</h2>
         </div>
         <div class="prose">
           <p>I began with a collection of more than 100 five-track MIDI files. That initial dataset was too small to produce reliable accompaniment, so I expanded the training corpus with <a href="https://github.com/music-x-lab/POP909-Dataset" target="_blank" rel="noreferrer">POP909</a> and <a href="https://github.com/AndyWeasley2004/POP909-CL-Dataset" target="_blank" rel="noreferrer">POP909-CL</a>.</p>
@@ -100,8 +97,7 @@
     <section class="section tokenization" id="tokenization">
       <div class="section-heading narrow-heading">
         <div>
-          <p class="eyebrow">TOKENIZATION</p>
-          <h2>Ordering musical events with REMI</h2>
+          <h2>Tokenization</h2>
         </div>
         <p class="section-copy">Following the <a href="https://github.com/YatingMusic/remi" target="_blank" rel="noreferrer">REMI tokenization method</a>, each file is normalized so one quarter note maps to 48 grid positions; in 4/4, beats begin at 0, 48, 96, and 144.</p>
       </div>
@@ -135,8 +131,7 @@
     <section class="section evaluation-note" id="evaluation">
       <div class="content-grid">
         <div>
-          <p class="eyebrow">EVALUATION</p>
-          <h2>Measuring musical fit</h2>
+          <h2>Evaluation</h2>
         </div>
         <div class="prose">
           <p>To determine whether an accompaniment is musically convincing and follows its conditioning signals, I designed a set of evaluation metrics for harmonic fit, rhythmic behavior, structural similarity, and output validity.</p>
@@ -149,6 +144,6 @@
   <footer>
     <p>Research demo · MIDI playback powered by <a href="https://github.com/cifkao/html-midi-player">html-midi-player</a>.</p>
   </footer>
-  <script src="app.js?v=20261221-1"></script>
+  <script src="app.js?v=20261221-2"></script>
 </body>
 </html>

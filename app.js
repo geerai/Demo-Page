@@ -38,6 +38,7 @@ const modeFiles = {
 
 const colors = ["#2e6fd0", "#ca8b34", "#7b63ae", "#4f9b8d", "#b76454"];
 const assetRoot = "assets/midi-key-chord-step2000";
+const pianoRollPixelsPerSecond = 30;
 let selectedSample = 0;
 let selectedMode = "combined";
 
@@ -102,6 +103,11 @@ function render() {
   player.src = path;
   visualizer.src = path;
   visualizerShell.dataset.mode = selectedMode;
+  const secondsPerBar = (60 / sample.tempo) * 4;
+  visualizerShell.style.setProperty(
+    "--bar-width",
+    `${(secondsPerBar * pianoRollPixelsPerSecond).toFixed(2)}px`
+  );
   document.querySelector("#player-title").textContent = modeFiles[selectedMode][0];
 
   const download = document.querySelector("#download-current");

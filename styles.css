@@ -35,17 +35,19 @@ h1 {
   max-width: 980px;
   margin: 0 auto;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(3rem, 7vw, 5.8rem);
+  font-size: clamp(2.7rem, 6vw, 4.4rem);
   font-weight: 700;
   letter-spacing: -.055em;
-  line-height: .95;
+  line-height: .92;
 }
+
+.title-line { white-space: nowrap; }
 
 .subtitle {
   max-width: 760px;
   margin: 26px auto 0;
   color: var(--muted);
-  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  font-size: clamp(.96rem, 1.7vw, 1.1rem);
 }
 
 .section { padding: 72px 24px; }
@@ -72,12 +74,12 @@ h1 {
 h2 {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.15rem, 4.6vw, 3.5rem);
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
   letter-spacing: -.035em;
-  line-height: 1.04;
+  line-height: 1.1;
 }
 
-h3 { margin: 0; font-size: 1.18rem; }
+h3 { margin: 0; font-size: 1.08rem; }
 
 .section-copy {
   max-width: 475px;
@@ -209,7 +211,6 @@ h3 { margin: 0; font-size: 1.18rem; }
 .mode-tab[aria-selected="true"] { color: var(--ink); }
 .mode-tab[aria-selected="true"]::after { background: var(--ink); }
 .mode-tab[data-mode="melody"] { color: var(--ink); }
-.mode-tab[data-mode="melody"][aria-selected="true"]::after { background: var(--blue); }
 
 .player-card {
   overflow: hidden;
@@ -257,8 +258,19 @@ midi-visualizer {
   height: 290px;
 }
 
-/* html-midi-player renders the piano roll into light DOM. Melody notes use the
-   same blue as the Given melody tab so the condition is easy to follow. */
+/* The piano roll uses 30 px per second. This repeating background marks each
+   4/4 bar using the tempo-specific width supplied by app.js. */
+.visualizer-shell midi-visualizer .piano-roll-visualizer {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(var(--bar-width, 60px) - 1px),
+    rgba(24, 38, 46, .18) calc(var(--bar-width, 60px) - 1px),
+    rgba(24, 38, 46, .18) var(--bar-width, 60px)
+  );
+}
+
+/* Melody notes stay blue while the tab label and active underline stay black. */
 .visualizer-shell[data-mode="melody"] midi-visualizer svg rect.note,
 .visualizer-shell[data-mode="melody"] midi-visualizer .note,
 .visualizer-shell[data-mode="combined"] midi-visualizer svg rect.note[data-instrument="0"] {
@@ -387,7 +399,7 @@ footer p { margin: 0; }
 }
 
 @media (max-width: 480px) {
-  h1 { font-size: 2.85rem; }
+  h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
   .stats { gap: 6px 15px; }
   .visualizer-shell { min-height: 250px; }
   midi-visualizer { height: 250px; }
