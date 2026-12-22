@@ -6,13 +6,13 @@
   <meta name="description" content="A research demo exploring melody-, key-, and chord-conditioned piano accompaniment generation.">
   <title>From MIDI to Piano Accompaniment</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="styles.css?v=20261221-3">
+  <link rel="stylesheet" href="styles.css?v=20261221-4">
   <script src="https://cdn.jsdelivr.net/combine/npm/tone@14.7.58,npm/@magenta/music@1.23.1/es6/core.js,npm/focus-visible@5,npm/html-midi-player@1.5.0"></script>
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <h1><span class="title-line">From MIDI</span><br>to<br><span class="title-line">Piano Accompaniment</span></h1>
+      <h1>From MIDI to Piano Accompaniment</h1>
       <p class="subtitle">Examining how a model learns to accompany a melody—and how it generates a piano arrangement conditioned on melody, key, and chord.</p>
     </div>
   </header>
@@ -67,10 +67,12 @@
           <span class="flow-number">01</span>
           <div><h3>Condition</h3><p>Align the melody, key, and chord progression on a shared musical timeline.</p></div>
         </div>
+        <span class="task-arrow" aria-hidden="true">→</span>
         <div class="task-item">
           <span class="flow-number">02</span>
           <div><h3>Generate</h3><p>Use the conditions as a prompt and generate a sequence of piano events autoregressively.</p></div>
         </div>
+        <span class="task-arrow" aria-hidden="true">→</span>
         <div class="task-item">
           <span class="flow-number">03</span>
           <div><h3>Decode</h3><p>Convert the generated event sequence back into MIDI for listening and comparison.</p></div>
@@ -132,6 +134,6 @@
   <footer>
     <p>Research demo · MIDI playback powered by <a href="https://github.com/cifkao/html-midi-player">html-midi-player</a>.</p>
   </footer>
-  <script src="app.js?v=20261221-3"></script>
+  <script src="app.js?v=20261221-4"></script>
 </body>
 </html>
