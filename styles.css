@@ -85,6 +85,11 @@ h3 { margin: 0; font-size: 1.18rem; }
   color: var(--muted);
 }
 
+.section-copy a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .sample-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -203,7 +208,7 @@ h3 { margin: 0; font-size: 1.18rem; }
 .mode-tab:hover { color: var(--ink); }
 .mode-tab[aria-selected="true"] { color: var(--ink); }
 .mode-tab[aria-selected="true"]::after { background: var(--ink); }
-.mode-tab[data-mode="melody"] { color: var(--blue); }
+.mode-tab[data-mode="melody"] { color: var(--ink); }
 .mode-tab[data-mode="melody"][aria-selected="true"]::after { background: var(--blue); }
 
 .player-card {
@@ -261,38 +266,27 @@ midi-visualizer {
   stroke: var(--blue) !important;
 }
 
-.task {
-  margin-top: 38px;
-  border-radius: 28px;
-  background: #eef1ed;
-}
+.task-list { margin-top: 4px; }
 
-.task-flow {
+.task-item {
   display: grid;
-  grid-template-columns: 1fr auto 1fr auto 1fr;
-  gap: 22px;
-  align-items: center;
-  margin-top: 42px;
+  grid-template-columns: 38px 1fr;
+  gap: 15px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid var(--line);
 }
 
-.flow-item {
-  min-height: 205px;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--white);
-}
+.task-item + .task-item { padding-top: 22px; }
 
 .flow-number {
   display: block;
-  margin-bottom: 44px;
+  padding-top: 3px;
   color: var(--accent);
   font-size: .72rem;
   font-weight: 800;
 }
 
-.flow-item p { margin: 10px 0 0; color: var(--muted); font-size: .92rem; }
-.flow-arrow { color: #97a29e; font-size: 1.25rem; }
+.task-item p { margin: 7px 0 0; color: var(--muted); font-size: .92rem; }
 
 .content-grid {
   display: grid;
@@ -385,10 +379,6 @@ footer p { margin: 0; }
   .demo-header { align-items: flex-start; flex-direction: column; gap: 18px; }
   .mode-tabs { overflow-x: auto; gap: 20px; }
   .demo-panel { padding: 18px; }
-  .task-flow { grid-template-columns: 1fr; gap: 10px; }
-  .flow-arrow { justify-self: center; transform: rotate(90deg); }
-  .flow-item { min-height: auto; }
-  .flow-number { margin-bottom: 22px; }
   .content-grid { grid-template-columns: 1fr; gap: 28px; }
   .token-figure { grid-template-columns: 1fr; }
   .token-column + .token-column { border-top: 1px solid var(--line); border-left: 0; }

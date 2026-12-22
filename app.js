@@ -7,8 +7,7 @@ const samples = [
   [6, "300", "002", 20261021, 120, 21, 18, 163, 373, 349, 40, 73, 1],
   [7, "500", "000", 20261022, 120, 32, 24, 112, 378, 362, 35, 71, 3],
   [8, "196", "001", 20261023, 120, 28, 23, 136, 208, 318, 39, 70, 2],
-  [9, "126", "002", 20261024, 120, 29, 22, 123, 358, 348, 37, 67, 2],
-  [10, "763", "001", 20261025, 100, 26, 26, 106, 397, 380, 40, 72, 3]
+  [9, "126", "002", 20261024, 120, 29, 22, 123, 358, 348, 37, 67, 2]
 ].map(([
   number, song, window, seed, tempo, expectedBars, generatedBars,
   melodyNotes, pianoNotes, referenceNotes, pitchMin, pitchMax, grammarErrors
@@ -89,16 +88,14 @@ function render() {
 
   document.querySelector("#sample-kicker").textContent =
     `ARRANGEMENT DEMO ${String(sample.number).padStart(2, "0")}`;
-  document.querySelector("#sample-title").textContent = `Song ${sample.song} · Window ${sample.window}`;
+  document.querySelector("#sample-title").textContent = `Song ${sample.song}`;
   document.querySelector("#stats").innerHTML = [
     stat("TEMPO", `${sample.tempo} BPM`),
     stat("METER", "4/4"),
     stat("MELODY", `${sample.expectedBars} bars · ${sample.melodyNotes} notes`),
     stat("GENERATED", `${sample.generatedBars}/${sample.expectedBars} bars · ${sample.pianoNotes} notes`),
     stat("REFERENCE", `${sample.referenceNotes} notes`),
-    stat("PITCH", `${sample.pitchMin}–${sample.pitchMax}`),
-    stat("SEED", sample.seed),
-    stat("GRAMMAR", `${sample.grammarErrors} ${sample.grammarErrors === 1 ? "error" : "errors"}`)
+    stat("PITCH", `${sample.pitchMin}–${sample.pitchMax}`)
   ].join("");
 
   const path = midiPath(sample, selectedMode);
