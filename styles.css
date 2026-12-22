@@ -256,11 +256,7 @@ midi-visualizer {
   width: 100%;
   min-width: 780px;
   height: 290px;
-}
-
-/* The piano roll uses 30 px per second. This repeating background marks each
-   4/4 bar using the tempo-specific width supplied by app.js. */
-.visualizer-shell midi-visualizer .piano-roll-visualizer {
+  background-color: #f8f9f7;
   background-image: repeating-linear-gradient(
     to right,
     transparent 0,
@@ -268,7 +264,12 @@ midi-visualizer {
     rgba(24, 38, 46, .18) calc(var(--bar-width, 60px) - 1px),
     rgba(24, 38, 46, .18) var(--bar-width, 60px)
   );
+  background-position: left top;
+  background-size: var(--bar-width, 60px) 100%;
 }
+
+/* The piano roll uses 30 px per second. The full-height background above marks
+   each 4/4 bar using the tempo-specific width supplied by app.js. */
 
 /* Melody notes stay blue while the tab label and active underline stay black. */
 .visualizer-shell[data-mode="melody"] midi-visualizer svg rect.note,
@@ -277,8 +278,6 @@ midi-visualizer {
   fill: var(--blue) !important;
   stroke: var(--blue) !important;
 }
-
-.task-list { margin-top: 4px; }
 
 .task-item {
   display: grid;
@@ -300,11 +299,9 @@ midi-visualizer {
 
 .task-item p { margin: 7px 0 0; color: var(--muted); font-size: .92rem; }
 
-.content-grid {
-  display: grid;
-  grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr);
-  gap: clamp(50px, 9vw, 110px);
-  align-items: start;
+.section-body {
+  max-width: 780px;
+  margin-top: 28px;
 }
 
 .prose { color: var(--muted); font-size: 1.02rem; }
@@ -391,7 +388,6 @@ footer p { margin: 0; }
   .demo-header { align-items: flex-start; flex-direction: column; gap: 18px; }
   .mode-tabs { overflow-x: auto; gap: 20px; }
   .demo-panel { padding: 18px; }
-  .content-grid { grid-template-columns: 1fr; gap: 28px; }
   .token-figure { grid-template-columns: 1fr; }
   .token-column + .token-column { border-top: 1px solid var(--line); border-left: 0; }
   .token-column { padding: 23px 20px 26px; }
