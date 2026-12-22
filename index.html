@@ -3,23 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="POP909 key, chord, and melody-conditioned piano generation demos from a 152M-parameter Qwen3-style symbolic music model.">
-  <title>Qwen MIDI — Key + Chord + Melody to Piano</title>
+  <meta name="description" content="A research demo exploring melody-, key-, and chord-conditioned piano accompaniment generation.">
+  <title>From MIDI to Piano Accompaniment</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="styles.css?v=20261110-1">
+  <link rel="stylesheet" href="styles.css?v=20261221-1">
   <script src="https://cdn.jsdelivr.net/combine/npm/tone@14.7.58,npm/@magenta/music@1.23.1/es6/core.js,npm/focus-visible@5,npm/html-midi-player@1.5.0"></script>
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">SYMBOLIC MUSIC GENERATION</p>
-      <h1>Key + Chord + Melody<br>→ Piano Generation</h1>
-      <p class="subtitle">A 152M-parameter Qwen3-style symbolic music model trained on POP909 and POP909-CL to generate piano from a complete harmonic and melodic condition.</p>
-      <nav class="hero-actions" aria-label="Project links">
-        <a class="pill dark" href="#demos">▶ Listen to demos</a>
-        <a class="pill" href="#method">Model details</a>
-        <a class="pill" href="assets/midi-key-chord-step2000/generation-summary.json" download>↓ Step-2000 summary</a>
-      </nav>
+      <h1>From MIDI to<br>Piano Accompaniment</h1>
+      <p class="subtitle">We examine how a model learns to accompany a melody—and how it generates a piano arrangement conditioned on melody, key, and chord.</p>
     </div>
   </header>
 
@@ -27,34 +21,21 @@
     <section class="section demos" id="demos">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">SELECTED DEMOS</p>
-          <h2>REMI sampling results</h2>
+          <p class="eyebrow">LISTEN</p>
+          <h2>Arrangement demos</h2>
         </div>
-        <p class="section-copy">The same ten held-out POP909 prompts sampled from the original checkpoint and the 2,000-step continuation. Switch versions for a controlled comparison.</p>
+        <p class="section-copy">Choose a piece, then switch between its musical inputs, reference arrangement, and model output.</p>
       </div>
 
-      <div class="run-switch" role="tablist" aria-label="Training checkpoint">
-        <button class="run-tab" type="button" data-run="step2000" role="tab">Step 2000</button>
-        <button class="run-tab" type="button" data-run="baseline" role="tab">V1 baseline</button>
-      </div>
-
-      <div class="training-comparison" aria-label="Training comparison summary">
-        <div><span>Mean bar completion</span><strong>68.1% → 81.4%</strong><small>+13.3 percentage points</small></div>
-        <div><span>Bar-sequence errors</span><strong>9 → 1</strong><small>Global ordering improved</small></div>
-        <div><span>Total grammar errors</span><strong>22 → 21</strong><small>Almost unchanged</small></div>
-        <div><span>Strict grammar valid</span><strong>0/10 → 0/10</strong><small>No fully valid output yet</small></div>
-      </div>
-      <p class="comparison-note">Step 2000 improves bar-level completion, but introduces more note-level syntax errors. It is a mixed result, not a general quality win. <a href="assets/grammar-comparison-step2000.json">View comparison JSON</a></p>
-
-      <div id="sample-tabs" class="sample-tabs" role="tablist" aria-label="POP909 samples"></div>
+      <div id="sample-tabs" class="sample-tabs" role="tablist" aria-label="Arrangement demos"></div>
 
       <article class="demo-panel">
         <div class="demo-header">
           <div>
-            <p class="sample-kicker" id="sample-kicker">POP909-CL SAMPLE</p>
+            <p class="sample-kicker" id="sample-kicker">ARRANGEMENT DEMO 01</p>
             <h3 id="sample-title">Song 156 · Window 002</h3>
           </div>
-          <a id="download-current" class="download-button" href="#" download>↓ Download MIDI</a>
+          <a id="download-current" class="download-button" href="#" download>Download MIDI</a>
         </div>
 
         <div id="stats" class="stats" aria-label="Generation metadata"></div>
@@ -69,120 +50,112 @@
 
         <div class="player-card">
           <div class="player-labels">
-            <span id="player-title">Given melody</span>
-            <span class="format-badge">MIDI</span>
+            <span id="player-title">Condition + generated</span>
+            <span class="format-label">MIDI</span>
           </div>
           <midi-player id="midi-player" sound-font visualizer="#midi-visualizer"></midi-player>
-          <div class="visualizer-shell">
+          <div class="visualizer-shell" id="visualizer-shell">
             <midi-visualizer id="midi-visualizer" type="piano-roll"></midi-visualizer>
           </div>
         </div>
-
-        <p class="generation-note" id="generation-note"></p>
-
-        <details class="evaluation-panel" id="evaluation-panel">
-          <summary>
-            <span>
-              <span class="evaluation-eyebrow">SAMPLE EVALUATION</span>
-              <strong>View harmony, rhythm, structure &amp; validity</strong>
-            </span>
-            <span class="evaluation-preview" id="evaluation-preview">Loading metrics…</span>
-          </summary>
-          <div class="evaluation-body" id="evaluation-body" aria-live="polite">
-            <p class="evaluation-loading">Loading evaluation data…</p>
-          </div>
-        </details>
       </article>
     </section>
 
-    <section class="section archive" id="previous-experiment">
-      <div class="section-heading">
+    <section class="section task" id="task">
+      <div class="section-heading narrow-heading">
         <div>
-          <p class="eyebrow">PREVIOUS EXPERIMENT</p>
-          <h2>Melody → piano archive</h2>
+          <p class="eyebrow">THE TASK</p>
+          <h2>From musical conditions to accompaniment</h2>
         </div>
-        <p class="section-copy">Explore all 16 earlier melody-conditioned samples with playback, piano-roll visualization, token counts, and separate condition/generated MIDI views.</p>
+        <p class="section-copy">The model receives a lead melody together with its key and chord progression, then predicts the piano part one musical event at a time.</p>
       </div>
-      <div id="previous-sample-tabs" class="sample-tabs" role="tablist" aria-label="Previous POP909 samples"></div>
 
-      <article class="demo-panel previous-demo-panel">
-        <div class="demo-header">
-          <div>
-            <p class="sample-kicker" id="previous-sample-kicker">POP909 · PREVIOUS SAMPLE 01</p>
-            <h3 id="previous-sample-title">Song 664 · Window 001</h3>
-          </div>
-          <a id="previous-download-current" class="download-button" href="#" download>↓ Download MIDI</a>
-        </div>
-
-        <div id="previous-stats" class="stats" aria-label="Previous generation metadata"></div>
-
-        <div class="mode-tabs" role="tablist" aria-label="Previous MIDI track view">
-          <button type="button" class="previous-mode-tab mode-tab" data-previous-mode="condition" role="tab">Given melody</button>
-          <button type="button" class="previous-mode-tab mode-tab" data-previous-mode="generated" role="tab">Generated piano</button>
-          <button type="button" class="previous-mode-tab mode-tab" data-previous-mode="combined" role="tab">Melody + generated</button>
-        </div>
-
-        <div class="player-card">
-          <div class="player-labels">
-            <span id="previous-player-title">Melody + generated piano</span>
-            <span class="format-badge">MIDI</span>
-          </div>
-          <midi-player id="previous-midi-player" sound-font visualizer="#previous-midi-visualizer"></midi-player>
-          <div class="visualizer-shell">
-            <midi-visualizer id="previous-midi-visualizer" type="piano-roll"></midi-visualizer>
-          </div>
-        </div>
-
-        <p class="generation-note" id="previous-generation-note"></p>
-      </article>
-      <p class="archive-meta"><a href="assets/generation-metadata.json">View previous experiment metadata</a></p>
-    </section>
-
-    <section class="section method" id="method">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">METHOD</p>
-          <h2>Given key + chord + melody → piano</h2>
-        </div>
-      </div>
-      <div class="method-grid">
-        <article>
-          <span class="step">01</span>
+      <div class="task-flow" aria-label="Piano accompaniment generation workflow">
+        <div class="flow-item">
+          <span class="flow-number">01</span>
           <h3>Condition</h3>
-          <p>Each complete window contains the active key, beat-aligned chord progression, and melody. The reference piano is excluded from the prompt.</p>
-        </article>
-        <article>
-          <span class="step">02</span>
+          <p>Align the melody, key, and chord progression on a shared musical timeline.</p>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-item">
+          <span class="flow-number">02</span>
           <h3>Generate</h3>
-          <p>The model samples piano events autoregressively with the published REMI-style setup: temperature 1.2 and probability-weighted top-k 5.</p>
-        </article>
-        <article>
-          <span class="step">03</span>
+          <p>Use the conditions as a prompt and generate a sequence of piano events autoregressively.</p>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-item">
+          <span class="flow-number">03</span>
           <h3>Decode</h3>
-          <p>Generated REMI+ events are decoded into MIDI, then presented beside the melody, chord guide, and held-out reference for direct comparison.</p>
-        </article>
+          <p>Convert the generated event sequence back into MIDI for listening and comparison.</p>
+        </div>
       </div>
     </section>
 
-    <section class="section model-card">
-      <div>
-        <p class="eyebrow">MODEL SNAPSHOT</p>
-        <h2>Qwen3-style symbolic music decoder</h2>
-        <p>The model was expanded from the trained melody-to-piano checkpoint, then fully fine-tuned on POP909 + POP909-CL. This page reports raw, unconstrained sampling—including structural failures—instead of hiding them.</p>
+    <section class="section dataset" id="dataset">
+      <div class="content-grid">
+        <div>
+          <p class="eyebrow">DATASET USE</p>
+          <h2>Building paired training data</h2>
+        </div>
+        <div class="prose">
+          <p>I began with a collection of more than 100 five-track MIDI files. That initial dataset was too small to produce reliable accompaniment, so I expanded the training corpus with <a href="https://github.com/music-x-lab/POP909-Dataset" target="_blank" rel="noreferrer">POP909</a> and <a href="https://github.com/AndyWeasley2004/POP909-CL-Dataset" target="_blank" rel="noreferrer">POP909-CL</a>.</p>
+          <p>POP909 provides professionally created piano arrangements with separate melody and piano tracks, together with beat, key, and chord annotations. POP909-CL extends the same 909-song collection with expert-reviewed chord labels and corrected MIDI metadata. I matched the two sources by song ID, cleaned and aligned their timing, and produced 909 paired examples: a melody and its piano accompaniment, conditioned on the song’s key and chord progression. These aligned pairs formed the training set.</p>
+        </div>
       </div>
-      <dl>
-        <div><dt>Condition</dt><dd>Key + chord + melody</dd></div>
-        <div><dt>Target</dt><dd>Piano accompaniment</dd></div>
-        <div><dt>Model</dt><dd>151.96M parameters · 48 layers</dd></div>
-        <div><dt>Vocabulary</dt><dd>1,782 REMI+ tokens</dd></div>
-        <div><dt>Context</dt><dd>2,048 tokens</dd></div>
-      </dl>
+    </section>
+
+    <section class="section tokenization" id="tokenization">
+      <div class="section-heading narrow-heading">
+        <div>
+          <p class="eyebrow">TOKENIZATION</p>
+          <h2>Put every source on the same clock</h2>
+        </div>
+        <p class="section-copy">MIDI files can encode the same beat with different raw tick values. Each file is normalized so one quarter note maps to 48 grid positions; in 4/4, beats begin at 0, 48, 96, and 144.</p>
+      </div>
+
+      <figure class="token-figure">
+        <div class="token-column">
+          <figcaption>Condition bar</figcaption>
+          <pre>&lt;BAR_000&gt;
+&lt;KEY_ROOT_C&gt; &lt;KEY_MODE_MAJOR&gt;
+&lt;ROLE_CHORD&gt;
+  &lt;POSITION_000&gt; &lt;CHORD_ROOT_C&gt;
+  &lt;CHORD_QUALITY_M&gt; &lt;CHORD_BASS_C&gt;
+&lt;ROLE_END&gt;
+&lt;ROLE_MELODY&gt;
+  &lt;POSITION_024&gt; &lt;PITCH_067&gt; &lt;DURATION_024&gt;
+&lt;ROLE_END&gt;
+&lt;BAR_END&gt;</pre>
+        </div>
+        <div class="token-column piano-target">
+          <figcaption>Piano target bar</figcaption>
+          <pre>&lt;BAR_000&gt;
+&lt;ROLE_PIANO&gt;
+  &lt;POSITION_000&gt; &lt;PITCH_048&gt; &lt;DURATION_048&gt;
+&lt;ROLE_END&gt;
+&lt;BAR_END&gt;</pre>
+        </div>
+        <div class="prompt-end">Full prompt ends with <code>&lt;CONDITION_END&gt; &lt;ARRANGEMENT_START&gt;</code>.</div>
+      </figure>
+    </section>
+
+    <section class="section evaluation-note" id="evaluation">
+      <div class="content-grid">
+        <div>
+          <p class="eyebrow">EVALUATION</p>
+          <h2>Measuring musical fit</h2>
+        </div>
+        <div class="prose">
+          <p>To determine whether an accompaniment is musically convincing and follows its conditioning signals, I designed a set of evaluation metrics for harmonic fit, rhythmic behavior, structural similarity, and output validity.</p>
+          <a class="text-link placeholder-link" href="#" aria-label="Evaluation page link to be added">View the evaluation page <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
     <p>Research demo · MIDI playback powered by <a href="https://github.com/cifkao/html-midi-player">html-midi-player</a>.</p>
   </footer>
-  <script src="app.js?v=20261110-1"></script>
+  <script src="app.js?v=20261221-1"></script>
 </body>
 </html>
