@@ -35,7 +35,7 @@ h1 {
   max-width: 980px;
   margin: 0 auto;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.35rem, 5vw, 3.7rem);
+  font-size: clamp(1.25rem, 4.5vw, 3.35rem);
   font-weight: 700;
   letter-spacing: -.055em;
   line-height: 1;
@@ -409,7 +409,7 @@ footer p { margin: 0; }
 }
 
 @media (max-width: 480px) {
-  h1 { font-size: clamp(1rem, 5vw, 1.5rem); }
+  h1 { font-size: clamp(.94rem, 4.6vw, 1.4rem); }
   .stats { gap: 6px 15px; }
   .visualizer-shell { min-height: 250px; }
   midi-visualizer { height: 250px; }
