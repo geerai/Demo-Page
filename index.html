@@ -5,62 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A research demo exploring melody-, key-, and chord-conditioned piano accompaniment generation.">
   <title>From MIDI to Piano Accompaniment</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="styles.css?v=20261221-5">
-  <script src="https://cdn.jsdelivr.net/combine/npm/tone@14.7.58,npm/@magenta/music@1.23.1/es6/core.js,npm/focus-visible@5,npm/html-midi-player@1.5.0"></script>
+  <meta name="theme-color" content="#bfd3dc">
+  <link rel="preload" href="assets/water.jpg" as="image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261229-3">
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <h1>From MIDI to Piano Accompaniment</h1>
-      <p class="subtitle">Examining how a model learns to accompany a melody, and how it generates a piano arrangement conditioned on melody, key, and chord.</p>
-    </div>
-  </header>
-
-  <main>
-    <section class="section demos" id="demos">
-      <div class="section-heading">
-        <div>
-          <h2>Listen now!</h2>
-        </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="nav-links">
+        <a href="#demos">Demos</a>
+        <a href="#task">Task</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#tokenization">Tokenization</a>
+        <a href="#evaluation">Evaluation</a>
       </div>
-
-      <div id="sample-tabs" class="sample-tabs" role="tablist" aria-label="Piano accompaniment demos"></div>
-
+    </nav>
+  </header>
+  <main id="main">
+    <section class="section intro">
+      <h1>From MIDI to Piano Accompaniment</h1>
+    </section>
+    <section class="section overview" aria-label="Project overview">
+      <p>This project examines how a model learns to accompany a melody and how it generates a piano arrangement conditioned on melody, key, and chord.</p>
+    </section>
+    <section class="section demos" id="demos">
+      <h2 class="section-title">Listen to the demo</h2>
+      <div id="sample-tabs" class="sample-tabs" role="group" aria-label="Choose an arrangement"></div>
       <article class="demo-panel">
-        <div class="demo-header">
-          <div>
-            <p class="sample-kicker" id="sample-kicker">ARRANGEMENT DEMO 01</p>
-            <h3 id="sample-title">Song 156</h3>
+        <header class="demo-header">
+          <h3 id="sample-title"></h3>
+          <dl class="stats">
+            <div><dt>Tempo</dt><dd id="tempo"></dd></div>
+            <div><dt>Meter</dt><dd id="meter"></dd></div>
+          </dl>
+        </header>
+        <div class="comparison">
+          <div class="side">
+            <div class="side-heading">
+              <h3>Condition</h3>
+            </div>
+            <div id="condition-player"></div>
           </div>
-          <a id="download-current" class="download-button" href="#" download>Download MIDI</a>
-        </div>
-
-        <div id="stats" class="stats" aria-label="Generation metadata"></div>
-
-        <div class="mode-tabs" role="tablist" aria-label="MIDI track view">
-          <button type="button" class="mode-tab" data-mode="melody" role="tab">Given melody</button>
-          <button type="button" class="mode-tab" data-mode="chords" role="tab">Chord guide</button>
-          <button type="button" class="mode-tab" data-mode="reference" role="tab">Reference piano</button>
-          <button type="button" class="mode-tab" data-mode="generated" role="tab">Generated piano</button>
-          <button type="button" class="mode-tab" data-mode="combined" role="tab">Condition + generated</button>
-        </div>
-
-        <div class="player-card">
-          <div class="player-labels">
-            <span id="player-title">Condition + generated</span>
-            <span class="format-label">MIDI</span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="side">
+            <div class="side-heading">
+              <div class="modes" role="group" aria-label="Piano playback mode">
+                <button type="button" data-mode="generated" aria-pressed="true">Generated piano</button>
+                <button type="button" data-mode="combined" aria-pressed="false">Condition + generated</button>
+              </div>
+            </div>
+            <div id="output-player"></div>
           </div>
-          <midi-player id="midi-player" sound-font visualizer="#midi-visualizer"></midi-player>
-          <div class="visualizer-shell" id="visualizer-shell">
-            <midi-visualizer id="midi-visualizer" type="piano-roll"></midi-visualizer>
+        </div>
+        <div class="download-row">
+          <a id="download-current" download>Download MIDI ↓</a>
+          <div class="key" role="group" aria-label="Track colors">
+            <span class="melody">Given melody</span>
+            <span class="chord">Chord guide</span>
+            <span class="piano">Generated piano</span>
           </div>
         </div>
       </article>
     </section>
 
     <section class="section task" id="task">
-      <h2>The Task</h2>
+      <h2 class="section-title">The Task</h2>
       <div class="task-list section-body" aria-label="Piano accompaniment generation workflow">
         <div class="task-item">
           <span class="flow-number">01</span>
@@ -80,7 +91,7 @@
     </section>
 
     <section class="section dataset" id="dataset">
-      <h2>Dataset Use</h2>
+      <h2 class="section-title">Dataset Use</h2>
       <div class="prose section-body">
         <p>I began with a collection of more than 100 five-track MIDI files. That initial dataset was too small to produce reliable accompaniment, so I expanded the training corpus with <a href="https://github.com/music-x-lab/POP909-Dataset" target="_blank" rel="noreferrer">POP909</a> and <a href="https://github.com/AndyWeasley2004/POP909-CL-Dataset" target="_blank" rel="noreferrer">POP909-CL</a>.</p>
         <p>I matched the two sources by song ID, cleaned and aligned their timing, and produced 909 paired examples: a melody and its piano accompaniment, conditioned on the song’s key and chord progression. These aligned pairs formed the training set.</p>
@@ -88,51 +99,38 @@
     </section>
 
     <section class="section tokenization" id="tokenization">
-      <div class="section-heading narrow-heading">
-        <div>
-          <h2>Tokenization</h2>
+      <h2 class="section-title">Tokenization</h2>
+      <p class="prose">Press Play to follow the melody, chords and piano through six bars of POP909 #596. Each beat has 48 positions on the <a href="https://github.com/YatingMusic/remi">REMI</a> grid.</p>
+      <article class="token-panel">
+        <header class="demo-header">
+          <h3>Melody + piano</h3>
+          <span class="clip-info">100 BPM · 4/4 · 15 s</span>
+        </header>
+        <div class="clip-body">
+          <div class="key"><span class="melody">Melody</span><span class="chord">Chord guide</span><span class="piano">Piano</span></div>
+          <div id="clip-player"></div>
+          <div id="streams">
+            <section><h3>Condition <small id="condition-count"></small></h3><div class="stream" id="condition-stream" tabindex="0" aria-label="Condition tokens"></div></section>
+            <section><h3>Piano <small id="piano-count"></small></h3><div class="stream" id="piano-stream" tabindex="0" aria-label="Piano tokens"></div></section>
+          </div>
+          <details id="sequence">
+            <summary>Full tokenization <span id="total-count"></span></summary>
+            <pre id="tokens" tabindex="0"></pre>
+            <a href="assets/example/pop909_596_bars040-045_tokenization.json" download>Download tokens and IDs ↓</a>
+          </details>
         </div>
-        <p class="section-copy">Following the <a href="https://github.com/YatingMusic/remi" target="_blank" rel="noreferrer">REMI tokenization method</a>, each file is normalized so one quarter note maps to 48 grid positions; in 4/4, beats begin at 0, 48, 96, and 144.</p>
-      </div>
-
-      <figure class="token-figure">
-        <div class="token-column">
-          <figcaption>Condition bar</figcaption>
-          <pre>&lt;BAR_000&gt;
-&lt;KEY_ROOT_C&gt; &lt;KEY_MODE_MAJOR&gt;
-&lt;ROLE_CHORD&gt;
-  &lt;POSITION_000&gt; &lt;CHORD_ROOT_C&gt;
-  &lt;CHORD_QUALITY_M&gt; &lt;CHORD_BASS_C&gt;
-&lt;ROLE_END&gt;
-&lt;ROLE_MELODY&gt;
-  &lt;POSITION_024&gt; &lt;PITCH_067&gt; &lt;DURATION_024&gt;
-&lt;ROLE_END&gt;
-&lt;BAR_END&gt;</pre>
-        </div>
-        <div class="token-column piano-target">
-          <figcaption>Piano target bar</figcaption>
-          <pre>&lt;BAR_000&gt;
-&lt;ROLE_PIANO&gt;
-  &lt;POSITION_000&gt; &lt;PITCH_048&gt; &lt;DURATION_048&gt;
-&lt;ROLE_END&gt;
-&lt;BAR_END&gt;</pre>
-        </div>
-        <div class="prompt-end">Full prompt ends with <code>&lt;CONDITION_END&gt; &lt;ARRANGEMENT_START&gt;</code>.</div>
-      </figure>
+      </article>
     </section>
-
     <section class="section evaluation-note" id="evaluation">
-      <h2>Evaluation</h2>
+      <h2 class="section-title">Evaluation</h2>
       <div class="prose section-body">
         <p>To determine whether an accompaniment is musically convincing and follows its conditioning signals, I designed a set of evaluation metrics for harmonic fit, rhythmic behavior, structural similarity, and output validity.</p>
-        <a class="text-link placeholder-link" href="#" aria-label="Evaluation page link to be added">View the evaluation page <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://geerai.github.io/Piano_Accompaniment_Evaluation/">View the evaluation page <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>Research demo · MIDI playback powered by <a href="https://github.com/cifkao/html-midi-player">html-midi-player</a>.</p>
-  </footer>
-  <script src="app.js?v=20261221-5"></script>
+  <script src="assets/performance.js"></script>
+  <script src="app.js?v=20261228-1"></script>
 </body>
 </html>
